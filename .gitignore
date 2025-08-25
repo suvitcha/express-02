@@ -1,0 +1,30 @@
+# Node modules (ไม่ต้องเก็บลง git)
+node_modules/
+
+# ไฟล์ log ต่าง ๆ
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+pnpm-debug.log
+logs
+*.log
+
+# Environment variables (ห้าม push เพราะมีข้อมูลลับ เช่น DB, API key)
+.env
+.env.local
+.env.*.local
+
+# Build หรือ dist (ไฟล์ที่ compile หรือ bundle แล้ว)
+dist/
+build/
+
+# ไฟล์ชั่วคราวของระบบ
+.DS_Store
+Thumbs.db
+
+# Coverage ของ test
+test-api/
+
+# ไฟล์จาก editor/IDE
+.vscode/
+.idea/
