@@ -1,6 +1,10 @@
 import express from "express";
 import cors from "cors";
+import dotenv from "dotenv";
 import apiRoutes from "./api/v1/notes.js";
+import { connectMongo } from "./config/mongo.js";
+
+dotenv.config();
 
 const app = express();
 
@@ -32,6 +36,15 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = 3001;
-app.listen(PORT, () => {
-  console.log(`Server runing On port ${PORT} ✈`);
-});
+
+(async () => {
+  try {
+    await connectMongo();
+    app.listen(PORT, () => {
+      console.log(`Server runing On port ${PORT} ✈`);
+    });
+  } catch (err) {
+    console.error("X startup error");
+    process.exit(1);
+  }
+})();
